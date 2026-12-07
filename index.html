@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="人工智能课程学习笔记：大语言模型科研应用、API 调用、Codex 与 Claude Code、DeepSeek 接入以及 GitHub 实践。">
+    <meta name="theme-color" content="#f3f1ea">
+    <meta property="og:title" content="人工智能课程学习笔记">
+    <meta property="og:description" content="从大语言模型到可部署的 AI 工作流。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://zhao-vi.github.io/ai-course-notes/">
+    <link rel="canonical" href="https://zhao-vi.github.io/ai-course-notes/">
+    <title>人工智能课程学习笔记 · AI Course Notes</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      (function () {
+        const saved = localStorage.getItem("ai-notes-theme");
+        const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved || preferred;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="返回首页">
+          <span class="brand-mark">AI</span>
+          <span class="brand-copy">
+            <strong>Course Notes</strong>
+            <small>人工智能 · 学习档案</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="主导航">
+          <a href="#roadmap">路线</a>
+          <a href="#research">笔记</a>
+          <a href="#review">自测</a>
+          <a href="#resources">资料</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深浅色主题" aria-pressed="false">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.4 15.1A8.6 8.6 0 0 1 8.9 3.6 8.7 8.7 0 1 0 20.4 15.1Z"></path>
+            </svg>
+          </button>
+          <button class="menu-button" id="menu-toggle" type="button" aria-label="打开目录" aria-expanded="false">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow"><span></span> ARTIFICIAL INTELLIGENCE · COURSE NOTES</p>
+            <h1>从大语言模型<br>到<span>可部署的 AI 工作流</span></h1>
+            <p class="hero-lede">
+              一份持续更新的人工智能课程学习档案。记录大模型如何辅助科研，
+              也记录从 API 调用、AI 编程代理到 GitHub Pages 的完整实践。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#roadmap">开始学习 <span aria-hidden="true">↘</span></a>
+              <a class="button button-ghost" href="AI课程学习笔记.md">查看 Markdown</a>
+            </div>
+            <dl class="hero-stats" aria-label="笔记概览">
+              <div><dt>06</dt><dd>学习模块</dd></div>
+              <div><dt>05</dt><dd>实践主题</dd></div>
+              <div><dt>2026.12</dt><dd>最近更新</dd></div>
+            </dl>
+          </div>
+
+          <div class="hero-visual reveal reveal-delay" aria-hidden="true">
+            <div class="network-card">
+              <div class="network-meta">
+                <span class="status-dot"></span>
+                <span>LEARNING SYSTEM</span>
+                <span>ONLINE</span>
+              </div>
+              <svg class="network-map" viewBox="0 0 520 420">
+                <defs>
+                  <linearGradient id="line-gradient" x1="0" x2="1">
+                    <stop offset="0" stop-color="currentColor" stop-opacity=".08"></stop>
+                    <stop offset=".55" stop-color="currentColor" stop-opacity=".6"></stop>
+                    <stop offset="1" stop-color="#b8f34b" stop-opacity=".85"></stop>
+                  </linearGradient>
+                </defs>
+                <g class="network-lines">
+                  <path d="M85 82 210 152 368 74"></path>
+                  <path d="M85 82 146 260 278 330"></path>
+                  <path d="M210 152 146 260 296 188 441 247"></path>
+                  <path d="M368 74 296 188 278 330 441 247"></path>
+                  <path d="M146 260 296 188"></path>
+                  <path d="M210 152 368 74"></path>
+                </g>
+                <g class="network-nodes">
+                  <circle cx="85" cy="82" r="23"></circle>
+                  <circle cx="210" cy="152" r="12"></circle>
+                  <circle cx="368" cy="74" r="28"></circle>
+                  <circle cx="146" cy="260" r="17"></circle>
+                  <circle cx="296" cy="188" r="45"></circle>
+                  <circle cx="278" cy="330" r="22"></circle>
+                  <circle cx="441" cy="247" r="15"></circle>
+                </g>
+                <text x="296" y="183" text-anchor="middle">LLM</text>
+                <text x="296" y="201" text-anchor="middle">AGENT</text>
+                <text x="85" y="86" text-anchor="middle">DATA</text>
+                <text x="368" y="78" text-anchor="middle">API</text>
+                <text x="146" y="264" text-anchor="middle">CODE</text>
+                <text x="278" y="334" text-anchor="middle">GIT</text>
+                <text x="441" y="251" text-anchor="middle">WEB</text>
+              </svg>
+              <div class="network-footer">
+                <span>科研</span><span>调用</span><span>代理</span><span>部署</span>
+              </div>
+            </div>
+            <div class="floating-tag floating-tag-a">DeepSeek API</div>
+            <div class="floating-tag floating-tag-b">GitHub Pages</div>
+          </div>
+        </div>
+        <div class="hero-marquee" aria-hidden="true">
+          <span>RESEARCH</span><i></i><span>API</span><i></i><span>AGENTS</span><i></i><span>VERSION CONTROL</span><i></i><span>DEPLOYMENT</span>
+        </div>
+      </section>
+
+      <div class="page-shell">
+        <aside class="toc-panel" aria-label="笔记目录">
+          <p class="toc-label">CONTENTS</p>
+          <nav class="toc" id="toc">
+            <a href="#roadmap" class="active"><span>00</span>学习路线</a>
+            <a href="#intro"><span>01</span>人工智能导论</a>
+            <a href="#research"><span>02</span>大模型与科研</a>
+            <a href="#api"><span>03</span>API 调用</a>
+            <a href="#agents"><span>04</span>编程代理</a>
+            <a href="#deepseek"><span>05</span>DeepSeek 接入</a>
+            <a href="#github"><span>06</span>Git 与 GitHub</a>
+            <a href="#review"><span>07</span>复习自测</a>
+            <a href="#resources"><span>08</span>术语与资料</a>
+          </nav>
+          <div class="toc-progress">
+            <div class="toc-progress-head"><span>学习进度</span><strong id="progress-label">0 / 6</strong></div>
+            <div class="toc-progress-track"><span id="progress-fill"></span></div>
+            <p>勾选章节卡片中的完成状态，进度会保存在当前浏览器。</p>
+          </div>
+        </aside>
+
+        <article class="notes">
+          <section class="chapter reveal" id="roadmap">
+            <header class="chapter-heading">
+              <span class="chapter-number">00</span>
+              <div>
+                <p class="section-kicker">COURSE MAP</p>
+                <h2>这不是一份只讲概念的笔记</h2>
+                <p>它沿着“理解工具—连接模型—完成任务—发布作品”的路径组织课程内容。</p>
+              </div>
+            </header>
+
+            <div class="roadmap-grid">
+              <label class="roadmap-card" data-module="intro">
+                <input type="checkbox" class="progress-check" aria-label="标记人工智能导论为已完成">
+                <span class="roadmap-index">01</span>
+                <span class="roadmap-icon" aria-hidden="true">◎</span>
+                <strong>人工智能导论</strong>
+                <small>AI / ML / DL、智能体与技术路线</small>
+                <span class="check-ui" aria-hidden="true"></span>
+              </label>
+              <label class="roadmap-card" data-module="research">
+                <input type="checkbox" class="progress-check" aria-label="标记大模型与科研为已完成">
+                <span class="roadmap-index">02</span>
+                <span class="roadmap-icon" aria-hidden="true">⌕</span>
+                <strong>大模型与科研</strong>
+                <small>文献、假设、数据、写作与可复现</small>
+                <span class="check-ui" aria-hidden="true"></span>
+              </label>
+              <label class="roadmap-card" data-module="api">
+                <input type="checkbox" class="progress-check" aria-label="标记 API 调用为已完成">
+                <span class="roadmap-index">03</span>
+                <span class="roadmap-icon" aria-hidden="true">⇄</span>
+                <strong>模型 API</strong>
+                <small>请求、参数、响应、错误与成本</small>
+                <span class="check-ui" aria-hidden="true"></span>
+              </label>
+              <label class="roadmap-card" data-module="agents">
+                <input type="checkbox" class="progress-check" aria-label="标记编程代理为已完成">
+                <span class="roadmap-index">04</span>
+                <span class="roadmap-icon" aria-hidden="true">⌘</span>
+                <strong>编程代理</strong>
+                <small>Codex、Claude Code 与项目上下文</small>
+                <span class="check-ui" aria-hidden="true"></span>
+              </label>
+              <label class="roadmap-card" data-module="deepseek">
+                <input type="checkbox" class="progress-check" aria-label="标记 DeepSeek 接入为已完成">
+                <span class="roadmap-index">05</span>
+                <span class="roadmap-icon" aria-hidden="true">◇</span>
+                <strong>DeepSeek 接入</strong>
+                <small>Provider、Key、Base URL 与模型验证</small>
+                <span class="check-ui" aria-hidden="true"></span>
+              </label>
+              <label class="roadmap-card" data-module="github">
+                <input type="checkbox" class="progress-check" aria-label="标记 GitHub 实践为已完成">
+                <span class="roadmap-index">06</span>
+                <span class="roadmap-icon" aria-hidden="true">⑂</span>
+                <strong>GitHub 实践</strong>
+                <small>版本管理、远程仓库与 Pages 部署</small>
+                <span class="check-ui" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="workflow-strip" aria-label="综合学习工作流">
+              <span>研究问题</span><b>→</b><span>模型协作</span><b>→</b><span>代码与验证</span><b>→</b><span>版本管理</span><b>→</b><span>公开发布</span>
+            </div>
+          </section>
+
+          <section class="chapter reveal" id="intro">
+            <header class="chapter-heading">
+              <span class="chapter-number">01</span>
+              <div>
+                <p class="section-kicker">FOUNDATIONS</p>
+                <h2>人工智能导论</h2>
+                <p>先厘清概念边界，再进入工具实践。</p>
+              </div>
+            </header>
+
+            <div class="callout callout-key">
+              <span class="callout-label">一句话理解</span>
+              <p>人工智能研究如何让机器表现出感知、推理、学习、决策和行动等智能行为；机器学习是实现 AI 的重要方法，深度学习则是机器学习中的重要分支。</p>
+            </div>
+
+            <div class="concept-tree" aria-label="人工智能概念层级">
+              <div class="tree-root"><span>AI</span><strong>人工智能</strong></div>
+              <div class="tree-branch">
+                <span>包含</span>
+                <div class="tree-node"><strong>ML</strong><small>机器学习</small></div>
+                <span>包含</span>
+                <div class="tree-node accent"><strong>DL</strong><small>深度学习</small></div>
+              </div>
+            </div>
+
+            <div class="concept-grid">
+              <div class="concept-card">
+                <span class="mini-index">A</span>
+                <h3>人工智能 AI</h3>
+                <p>让机器完成通常需要人类智能的任务，范围最大，包含多种技术路线。</p>
+              </div>
+              <div class="concept-card">
+                <span class="mini-index">B</span>
+                <h3>机器学习 ML</h3>
+                <p>从数据中学习规律，并对新样本进行预测或决策。</p>
+              </div>
+              <div class="concept-card">
+                <span class="mini-index">C</span>
+                <h3>深度学习 DL</h3>
+                <p>使用多层神经网络自动学习特征表示，是机器学习的重要子领域。</p>
+              </div>
+              <div class="concept-card">
+                <span class="mini-index">D</span>
+                <h3>智能体 Agent</h3>
+                <p>感知环境、作出决策并采取行动以达成目标的实体。</p>
+              </div>
+            </div>
+
+            <h3 class="content-heading">三条技术路线</h3>
+            <div class="route-list">
+              <div><span>01</span><p><strong>符号主义</strong> 用规则、逻辑和知识表示进行推理，可解释性较强，但难以覆盖开放环境。</p></div>
+              <div><span>02</span><p><strong>连接主义</strong> 用神经网络从数据中学习表示，擅长感知任务，通常需要较多数据和算力。</p></div>
+              <div><span>03</span><p><strong>行为主义</strong> 通过与环境交互和反馈改进行为，例如强化学习。</p></div>
+            </div>
+          </section>
+
+          <section class="chapter reveal" id="research">
+            <header class="chapter-heading">
+              <span class="chapter-number">02</span>
+              <div>
+                <p class="section-kicker">RESEARCH WORKFLOW</p>
+                <h2>大语言模型在科研中的应用</h2>
+                <p>把模型当作研究助手，而不是事实来源。</p>
+              </div>
+            </header>
+
+            <div class="research-grid">
+              <article class="research-card">
+                <span>01 / DISCOVER</span>
+                <h3>文献调研</h3>
+                <p>扩展关键词、解释概念、比较研究方向，生成检索线索。</p>
+                <small>核验：论文来源、作者与引用</small>
+              </article>
+              <article class="research-card">
+                <span>02 / READ</span>
+                <h3>论文阅读</h3>
+                <p>总结方法、实验与结论，辅助提出阅读问题。</p>
+                <small>核验：限制条件与论证完整性</small>
+              </article>
+              <article class="research-card">
+                <span>03 / DESIGN</span>
+                <h3>研究设计</h3>
+                <p>辅助提出假设、实验步骤和评价指标。</p>
+                <small>核验：科学性、可执行性与伦理</small>
+              </article>
+              <article class="research-card">
+                <span>04 / BUILD</span>
+                <h3>数据与代码</h3>
+                <p>编写数据清洗、分析、可视化和实验代码。</p>
+                <small>核验：数据口径与运行结果</small>
+              </article>
+              <article class="research-card">
+                <span>05 / WRITE</span>
+                <h3>论文写作</h3>
+                <p>生成提纲、润色语言、翻译并检查逻辑。</p>
+                <small>核验：事实、引用与原创性</small>
+              </article>
+              <article class="research-card">
+                <span>06 / REPRODUCE</span>
+                <h3>过程复现</h3>
+                <p>整理提示词、模型版本、参数与实验流程。</p>
+                <small>核验：数据、代码与输出记录</small>
+              </article>
+            </div>
+
+            <div class="principle-panel">
+              <div class="principle-title">
+                <span>!</span>
+                <div><small>USE WITH CARE</small><h3>五条使用原则</h3></div>
+              </div>
+              <ol class="principle-list">
+                <li><span>01</span>重要结论必须通过文献、实验或可靠数据验证。</li>
+                <li><span>02</span>不上传保密数据、个人信息和未公开成果。</li>
+                <li><span>03</span>保留提示词、模型、参数和输出记录。</li>
+                <li><span>04</span>模型生成的代码必须阅读、运行和测试。</li>
+                <li><span>05</span>研究价值与科学结论始终由研究者判断。</li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="chapter reveal" id="api">
+            <header class="chapter-heading">
+              <span class="chapter-number">03</span>
+              <div>
+                <p class="section-kicker">MODEL INTERFACE</p>
+                <h2>大语言模型 API 调用</h2>
+                <p>让程序通过标准化接口连接模型服务。</p>
+              </div>
+            </header>
+
+            <div class="api-flow" aria-label="API 调用流程">
+              <div><span>01</span><strong>发起请求</strong><small>Prompt + Parameters</small></div>
+              <i>→</i>
+              <div><span>02</span><strong>身份验证</strong><small>API Key</small></div>
+              <i>→</i>
+              <div><span>03</span><strong>模型生成</strong><small>DeepSeek / LLM</small></div>
+              <i>→</i>
+              <div><span>04</span><strong>处理响应</strong><small>Text / JSON</small></div>
+            </div>
+
+            <div class="content-split">
+              <div>
+                <h3 class="content-heading">核心参数</h3>
+                <div class="parameter-list">
+                  <div><code>api_key</code><span>身份凭证，不能公开或提交到 GitHub</span></div>
+                  <div><code>base_url</code><span>模型服务接口的访问地址</span></div>
+                  <div><code>model</code><span>指定实际调用的模型名称</span></div>
+                  <div><code>messages</code><span>系统消息与用户消息构成的上下文</span></div>
+                  <div><code>temperature</code><span>控制输出的随机程度</span></div>
+                  <div><code>max_tokens</code><span>限制模型单次输出长度</span></div>
+                  <div><code>response_format</code><span>控制文本或 JSON 等输出结构</span></div>
+                </div>
+              </div>
+
+              <div class="code-panel">
+                <div class="code-head"><span>Python · API 调用骨架</span><button class="copy-button" type="button">复制</button></div>
+                <pre><code><span class="code-keyword">from</span> openai <span class="code-keyword">import</span> OpenAI
+
+client = OpenAI(
+    api_key=<span class="code-string">"YOUR_API_KEY"</span>,
+    base_url=<span class="code-string">"YOUR_BASE_URL"</span>,
+)
+
+response = client.chat.completions.create(
+    model=<span class="code-string">"YOUR_MODEL"</span>,
+    messages=[
+        {<span class="code-string">"role"</span>: <span class="code-string">"user"</span>,
+         <span class="code-string">"content"</span>: <span class="code-string">"请解释这个科研问题"</span>}
+    ],
+)
+
+print(response.choices[<span class="code-number">0</span>].message.content)</code></pre>
+              </div>
+            </div>
+
+            <h3 class="content-heading">错误定位</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>状态 / 问题</th><th>常见原因</th><th>检查方向</th></tr></thead>
+                <tbody>
+                  <tr><td><code>401</code></td><td>密钥错误或未传入</td><td>检查环境变量与请求头</td></tr>
+                  <tr><td><code>403</code></td><td>无权限或账户受限</td><td>检查模型与账户权限</td></tr>
+                  <tr><td><code>404</code></td><td>地址、路径或模型错误</td><td>检查 Base URL 与模型名</td></tr>
+                  <tr><td><code>429</code></td><td>频率或额度超限</td><td>退避重试并检查用量</td></tr>
+                  <tr><td>超时</td><td>网络、服务繁忙或输入过长</td><td>缩短输入并设置重试</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout">
+              <span class="callout-label">最佳实践</span>
+              <p>用环境变量保存密钥；控制上下文长度；为限流和超时设置退避重试；结构化任务要求 JSON 输出；记录模型、提示词、参数和调用结果以便复现。</p>
+            </div>
+          </section>
+
+          <section class="chapter reveal" id="agents">
+            <header class="chapter-heading">
+              <span class="chapter-number">04</span>
+              <div>
+                <p class="section-kicker">AI CODING AGENTS</p>
+                <h2>Codex 与 Claude Code</h2>
+                <p>AI 编程代理不只是“生成一段代码”，而是在项目中执行完整任务闭环。</p>
+              </div>
+            </header>
+
+            <div class="agent-loop">
+              <div class="agent-core"><span>AGENT</span><strong>项目上下文</strong></div>
+              <div class="loop-item loop-1"><span>01</span>读取文件</div>
+              <div class="loop-item loop-2"><span>02</span>修改代码</div>
+              <div class="loop-item loop-3"><span>03</span>运行命令</div>
+              <div class="loop-item loop-4"><span>04</span>检查结果</div>
+            </div>
+
+            <div class="content-split content-split-even">
+              <div>
+                <h3 class="content-heading">环境配置清单</h3>
+                <ul class="check-list">
+                  <li>安装并登录 Codex 或 Claude Code</li>
+                  <li>准备终端、Python、Node.js 与 Git</li>
+                  <li>配置模型凭证、网络或 API</li>
+                  <li>在正确项目目录启动工具</li>
+                  <li>检查文件读取与命令执行权限</li>
+                  <li>用简单任务验证项目上下文</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="content-heading">可以完成的任务</h3>
+                <ul class="arrow-list">
+                  <li>阅读并解释项目结构与代码</li>
+                  <li>按需求修改或创建文件</li>
+                  <li>分析报错、运行测试并定位问题</li>
+                  <li>编写文档、测试和提交说明</li>
+                  <li>组织可追踪的多步骤开发流程</li>
+                  <li>协助执行 Git 操作并解释结果</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout callout-warn">
+              <span class="callout-label">安全边界</span>
+              <p>修改前确认目录和 Git 状态；修改后查看代码差异；禁止提交密钥；高风险命令先确认；没有实际运行测试，就不能说“已验证”。</p>
+            </div>
+          </section>
+
+          <section class="chapter reveal" id="deepseek">
+            <header class="chapter-heading">
+              <span class="chapter-number">05</span>
+              <div>
+                <p class="section-kicker">MODEL ROUTING</p>
+                <h2>在 Codex 中接入 DeepSeek</h2>
+                <p>Codex 负责交互与代理流程，DeepSeek 作为可切换的推理模型。</p>
+              </div>
+            </header>
+
+            <div class="routing-map" aria-label="Codex 接入 DeepSeek 结构">
+              <div class="route-box"><small>INTERFACE</small><strong>Codex</strong><span>交互与任务执行</span></div>
+              <div class="route-line"><i></i><span>请求</span></div>
+              <div class="route-box accent-box"><small>PROVIDER</small><strong>DeepSeek</strong><span>API Key · Base URL · Model</span></div>
+              <div class="route-line"><i></i><span>响应</span></div>
+              <div class="route-box"><small>OUTPUT</small><strong>Project</strong><span>代码 · 测试 · 文档</span></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>配置项</th><th>作用</th><th>验证重点</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Provider</code></td><td>指定模型服务或兼容接口</td><td>协议是否被当前 Codex 版本支持</td></tr>
+                  <tr><td><code>API Key</code></td><td>验证 DeepSeek 调用权限</td><td>是否有效、是否只保存在安全位置</td></tr>
+                  <tr><td><code>Base URL</code></td><td>指向兼容 API 地址</td><td>路径与请求协议是否一致</td></tr>
+                  <tr><td><code>Model Name</code></td><td>指定实际使用的模型</td><td>提供方是否支持该名称</td></tr>
+                  <tr><td><code>Context</code></td><td>决定可处理的项目内容</td><td>输入是否超过上下文限制</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="validation-row">
+              <div><span>01</span><strong>简单响应</strong><small>验证模型可用</small></div>
+              <div><span>02</span><strong>模型名称</strong><small>验证路由正确</small></div>
+              <div><span>03</span><strong>项目修改</strong><small>验证上下文</small></div>
+              <div><span>04</span><strong>运行测试</strong><small>验证执行闭环</small></div>
+              <div><span>05</span><strong>用量检查</strong><small>验证成本与限流</small></div>
+            </div>
+
+            <details class="troubleshoot">
+              <summary>接入失败时，按这六项排查 <span>+</span></summary>
+              <div>
+                <p><b>凭证：</b>API Key 无效、过期、余额不足，或没有正确传入。</p>
+                <p><b>地址：</b>Base URL、接口路径或协议填写错误。</p>
+                <p><b>模型：</b>名称与提供方支持列表不一致。</p>
+                <p><b>网络：</b>连接超时、代理配置或服务限流。</p>
+                <p><b>上下文：</b>项目内容过长，超过模型窗口。</p>
+                <p><b>会话：</b>配置已生效但仍使用旧模型，需要重新启动或切换。</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="chapter reveal" id="github">
+            <header class="chapter-heading">
+              <span class="chapter-number">06</span>
+              <div>
+                <p class="section-kicker">VERSION & DEPLOYMENT</p>
+                <h2>Git 与 GitHub</h2>
+                <p>从保存一次版本，到让任何人都能访问你的作品。</p>
+              </div>
+            </header>
+
+            <div class="compare-grid">
+              <div class="compare-card">
+                <span>LOCAL</span>
+                <h3>Git</h3>
+                <p>本地版本控制工具，记录文件历史和代码变化。</p>
+                <ul><li>工作区</li><li>暂存区</li><li>提交历史</li><li>本地分支</li></ul>
+              </div>
+              <div class="compare-symbol">+</div>
+              <div class="compare-card accent-card">
+                <span>REMOTE</span>
+                <h3>GitHub</h3>
+                <p>托管远程仓库的平台，支持协作和公开发布。</p>
+                <ul><li>远程仓库</li><li>Pull Request</li><li>Issue</li><li>GitHub Pages</li></ul>
+              </div>
+            </div>
+
+            <div class="code-panel code-panel-wide">
+              <div class="code-head"><span>Terminal · 基础工作流</span><button class="copy-button" type="button">复制</button></div>
+              <pre><code><span class="code-comment"># 检查当前状态</span>
+git status
+
+<span class="code-comment"># 暂存并提交修改</span>
+git add .
+git commit -m <span class="code-string">"Update AI course notes"</span>
+
+<span class="code-comment"># 获取远程更新并推送</span>
+git pull
+git push</code></pre>
+            </div>
+
+            <div class="git-facts">
+              <div><span>Commit</span><p>一次带说明的版本快照；提交说明应清楚表达“做了什么”。</p></div>
+              <div><span>Branch</span><p>独立开发线，避免未完成的修改直接干扰主分支。</p></div>
+              <div><span>.gitignore</span><p>排除密钥、虚拟环境、缓存和大型临时文件。</p></div>
+              <div><span>Pages</span><p>将静态网站发布为公开网址，无需单独维护服务器。</p></div>
+            </div>
+          </section>
+
+          <section class="chapter reveal" id="review">
+            <header class="chapter-heading">
+              <span class="chapter-number">07</span>
+              <div>
+                <p class="section-kicker">SELF CHECK</p>
+                <h2>复习自测</h2>
+                <p>先回答，再展开参考答案。</p>
+              </div>
+            </header>
+
+            <div class="quiz-list">
+              <details>
+                <summary><span>01</span>大模型可以参与科研的哪些环节？哪些环节不能完全依赖它？<i>+</i></summary>
+                <p>可辅助文献调研、阅读总结、方案设计、代码编写和语言润色。事实核验、研究判断、实验执行和科学结论不能完全交给模型。</p>
+              </details>
+              <details>
+                <summary><span>02</span>一次 API 调用通常需要哪些核心参数？<i>+</i></summary>
+                <p>API Key、Base URL、模型名称、消息上下文，以及温度、最大输出长度、响应格式等可选参数。</p>
+              </details>
+              <details>
+                <summary><span>03</span>API Key 为什么不能写入代码或提交到 GitHub？<i>+</i></summary>
+                <p>代码和 Git 历史可能被公开或共享，泄露密钥会导致他人冒用账户、产生费用或访问受限资源。</p>
+              </details>
+              <details>
+                <summary><span>04</span>Codex 与普通聊天式大模型工具的主要区别是什么？<i>+</i></summary>
+                <p>编程代理能读取项目文件、修改代码、运行命令并依据执行结果继续工作，形成任务闭环。</p>
+              </details>
+              <details>
+                <summary><span>05</span>Codex 接入 DeepSeek 时，三个核心配置分别起什么作用？<i>+</i></summary>
+                <p>API Key 验证权限，Base URL 指向接口地址，Model Name 指定实际调用的模型。</p>
+              </details>
+              <details>
+                <summary><span>06</span>Git 和 GitHub 有什么区别？<i>+</i></summary>
+                <p>Git 是本地版本控制工具；GitHub 是托管 Git 仓库、支持协作与发布的远程平台。</p>
+              </details>
+              <details>
+                <summary><span>07</span>AI 修改代码后，为什么仍要人工检查并运行测试？<i>+</i></summary>
+                <p>模型输出可能遗漏边界情况、引入错误或误解需求。代码差异和实际测试结果才是验证依据。</p>
+              </details>
+            </div>
+
+            <div class="review-score">
+              <div>
+                <span>KNOWLEDGE CHECK</span>
+                <strong>7</strong>
+                <small>个核心问题</small>
+              </div>
+              <p>当你能不看笔记回答全部问题时，这个学习模块才算真正完成。</p>
+            </div>
+          </section>
+
+          <section class="chapter reveal" id="resources">
+            <header class="chapter-heading">
+              <span class="chapter-number">08</span>
+              <div>
+                <p class="section-kicker">REFERENCE</p>
+                <h2>术语与资料</h2>
+                <p>统一概念表达，保留继续更新的入口。</p>
+              </div>
+            </header>
+
+            <div class="glossary-grid">
+              <div><strong>AI</strong><span>人工智能</span><p>研究并构建表现出智能行为的机器系统。</p></div>
+              <div><strong>ML</strong><span>机器学习</span><p>从数据中学习规律并用于预测或决策。</p></div>
+              <div><strong>DL</strong><span>深度学习</span><p>基于多层神经网络的特征学习方法。</p></div>
+              <div><strong>API</strong><span>应用程序接口</span><p>程序之间交换请求和响应的标准接口。</p></div>
+              <div><strong>LLM</strong><span>大语言模型</span><p>基于大量文本训练，可理解和生成语言。</p></div>
+              <div><strong>Agent</strong><span>智能体</span><p>感知环境、决策并行动以达成目标。</p></div>
+              <div><strong>Token</strong><span>词元</span><p>模型处理文本和计算用量时的基本单位。</p></div>
+              <div><strong>Repo</strong><span>仓库</span><p>保存项目文件与版本历史的容器。</p></div>
+            </div>
+
+            <div class="formula-card">
+              <div>
+                <span>FORMULA / 01</span>
+                <h3>贝叶斯公式</h3>
+                <p>已知先验和似然时，更新事件 A 的概率。</p>
+              </div>
+              <div class="formula">P(A | B) = [P(B | A) · P(A)] / P(B)</div>
+            </div>
+
+            <div class="resource-panel">
+              <div>
+                <p class="section-kicker">KEEP UPDATING</p>
+                <h3>学习笔记还可以继续生长</h3>
+                <p>新增课堂内容时，可同步更新 Markdown 笔记和本网站，再通过 Git 提交发布。</p>
+              </div>
+              <a class="button button-primary" href="AI课程学习笔记.md">打开原始笔记 <span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <a class="brand footer-brand" href="#top">
+          <span class="brand-mark">AI</span>
+          <span class="brand-copy"><strong>Course Notes</strong><small>Learn · Build · Deploy</small></span>
+        </a>
+        <p>人工智能课程学习档案 · 所有笔记均可继续更新</p>
+      </div>
+      <div class="footer-links">
+        <a id="github-repo-link" href="https://github.com/Zhao-vi/ai-course-notes">GitHub 仓库</a>
+        <a href="#top">返回顶部 ↑</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
