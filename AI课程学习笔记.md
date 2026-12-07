@@ -362,6 +362,13 @@ Codex 和 Claude Code 都属于面向开发任务的 AI 编程代理。它们不
 - 高风险命令和影响范围较大的修改需要先确认。
 - 没有实际运行测试，就不能视为“已验证”。
 
+### Agent Skills 接入
+
+1. 从 GitHub 指定目录中选择需要接入的 Agent Skill。
+2. 安装完整技能目录，保留 `SKILL.md` 及其配套脚本、参考资料和模板文件。
+3. 将技能放入项目的 `.codex/skills/<skill-name>` 目录。
+4. 技能完成安装后，在下一轮对话中即可使用。
+
 ## 14. 在 Codex 中接入 DeepSeek
 
 接入的基本结构：
@@ -461,6 +468,13 @@ git push -u origin main
 
 GitHub Pages 可以将仓库中的静态网页发布为公开网址。本站点使用原生 HTML、CSS 和 JavaScript，并直接发布仓库根目录中的 `index.html`。
 
+### GitHub 网站制作
+
+1. 使用 HTML、CSS 和 JavaScript 编写静态网页。
+2. 创建公开 GitHub 仓库，并将网站文件放入 `main` 分支。
+3. 在 GitHub Pages 中选择 `main` 分支和仓库根目录作为发布来源。
+4. 部署完成后，通过 `github.io` 网址公开访问网站。
+
 ## 16. 本阶段学习总结
 
 ```text
@@ -481,10 +495,10 @@ GitHub Pages 可以将仓库中的静态网页发布为公开网址。本站点�
 
 1. 理解大语言模型在科研中的适用范围和验证要求。
 2. 理解 API 调用中的模型、密钥、地址、参数和错误处理。
-3. 能够配置并使用 Codex、Claude Code 等 AI 编程代理。
+3. 能够配置并使用 Codex、Claude Code 等 AI 编程代理，并接入 Agent Skills。
 4. 能够在 Codex 中通过模型提供方配置接入 DeepSeek。
-5. 能够使用 Git 和 GitHub 管理项目版本与远程协作。
-6. 能够将静态学习网站部署到 GitHub Pages。
+5. 能够使用 Git 和 GitHub 管理项目版本与远程协作，并制作 GitHub 网站。
+6. 能够将静态学习网站部署到 GitHub Pages，通过公开网址访问。
 
 ---
 

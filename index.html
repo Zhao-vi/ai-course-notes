@@ -459,6 +459,14 @@ print(response.choices[<span class="code-number">0</span>].message.content)</cod
               </div>
             </div>
 
+            <h3 class="content-heading">Agent Skills 接入</h3>
+            <div class="route-list">
+              <div><span>01</span><p><strong>选择技能</strong> 从 GitHub 指定目录中选择需要接入的 Agent Skill。</p></div>
+              <div><span>02</span><p><strong>安装完整目录</strong> 保留 SKILL.md 及其配套脚本、参考资料和模板文件。</p></div>
+              <div><span>03</span><p><strong>保存到项目</strong> 将技能放入项目的 <code>.codex/skills/&lt;skill-name&gt;</code> 目录。</p></div>
+              <div><span>04</span><p><strong>加载使用</strong> 技能完成安装后，在下一轮对话中即可使用。</p></div>
+            </div>
+
             <div class="callout callout-warn">
               <span class="callout-label">安全边界</span>
               <p>修改前确认目录和 Git 状态；修改后查看代码差异；禁止提交密钥；高风险命令先确认；没有实际运行测试，就不能说“已验证”。</p>
@@ -562,6 +570,14 @@ git push</code></pre>
               <div><span>Branch</span><p>独立开发线，避免未完成的修改直接干扰主分支。</p></div>
               <div><span>.gitignore</span><p>排除密钥、虚拟环境、缓存和大型临时文件。</p></div>
               <div><span>Pages</span><p>将静态网站发布为公开网址，无需单独维护服务器。</p></div>
+            </div>
+
+            <h3 class="content-heading">GitHub 网站制作</h3>
+            <div class="route-list">
+              <div><span>01</span><p><strong>制作网站</strong> 使用 HTML、CSS 和 JavaScript 编写静态网页。</p></div>
+              <div><span>02</span><p><strong>上传仓库</strong> 创建公开 GitHub 仓库，并将网站文件放入 <code>main</code> 分支。</p></div>
+              <div><span>03</span><p><strong>开启 Pages</strong> 在 GitHub Pages 中选择 <code>main</code> 分支和仓库根目录作为发布来源。</p></div>
+              <div><span>04</span><p><strong>公开访问</strong> 部署完成后，通过 <code>github.io</code> 网址访问网站。</p></div>
             </div>
           </section>
 
